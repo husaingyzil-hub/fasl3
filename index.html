@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>فصل سوم ریاضی هفتم · جبر و معادله</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'Inter', 'system-ui', 'sans-serif'],
+            math: ['Inter', 'Vazirmatn', 'monospace']
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3'
+            },
+            tealEdu: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#0d9488',
+              600: '#0f766e'
+            },
+            coralErr: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              500: '#f43f5e',
+              600: '#e11d48'
+            },
+            elite: {
+              50: '#faf5ff',
+              100: '#f3e8ff',
+              500: '#9333ea',
+              600: '#7e22ce',
+              700: '#6b21a8'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      font-family: 'Vazirmatn', 'Inter', system-ui, sans-serif;
+      background-color: #f4f7fc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
+
+    .math-expr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: 'Inter', 'Vazirmatn', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tabular-nums-fa {
+      font-variant-numeric: tabular-nums;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-card {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+
+    .touch-btn {
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .touch-btn:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#f4f7fc] text-slate-800">
+  <div id="app" class="w-full max-w-2xl mx-auto min-h-screen flex flex-col px-3 sm:px-5 py-3 sm:py-5">
+    <!-- نوار بالایی -->
+    <header class="bg-white/95 backdrop-blur border border-slate-200/80 rounded-3xl px-4 py-3 shadow-sm flex items-center justify-between gap-2 sticky top-2 z-30">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button
+          id="headerBackBtn"
+          type="button"
+          onclick="navigateTo('dashboard')"
+          aria-label="بازگشت"
+          class="hidden touch-btn w-10 h-10 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center shrink-0"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-600 to-tealEdu-500 text-white flex items-center justify-center shadow-sm shrink-0">
+          <span class="math-expr font-bold text-sm">2x+3</span>
+        </div>
+
+        <div class="min-w-0">
+          <h1 id="headerTitle" class="text-sm sm:text-base font-extrabold text-slate-900 truncate">
+            فصل سوم ریاضی هفتم · جبر و معادله
+          </h1>
+          <p id="headerSubtitle" class="text-[11px] sm:text-xs text-slate-500 truncate">
+            جامع کل فصل + پنج درس مستقل + سطح خیلی پیچیده
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button
+          type="button"
+          onclick="navigateTo('settings')"
+          class="touch-btn px-3 py-2 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-brand-700 border border-indigo-200/70 text-xs font-bold"
+        >
+          تنظیمات
+        </button>
+        <button
+          id="headerHomeBtn"
+          type="button"
+          onclick="navigateTo('dashboard')"
+          class="hidden touch-btn px-3 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold"
+        >
+          خانه
+        </button>
+      </div>
+    </header>
+
+    <!-- پیام درون‌برنامه‌ای -->
+    <div id="toastBanner" class="hidden mt-3 rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold border shadow-sm"></div>
+
+    <!-- محتوای اصلی -->
+    <main id="mainContent" class="flex-1 mt-3 sm:mt-4 flex flex-col"></main>
+
+    <footer class="mt-5 pt-3 pb-2 text-center text-[11px] text-slate-400">
+      فصل سوم ریاضی هفتم (جبر و معادله) · بدون معادلات گویا · پاسخ‌های عدد صحیح
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      STATS: 'seventh_ch3_clean_stats_v1',
+      SETTINGS: 'seventh_ch3_clean_settings_v1',
+      ERRORS: 'seventh_ch3_clean_errors_v1'
+    };
+
+    const VALID_DIFFICULTIES = ['all', 'easy', 'medium', 'mixed', 'very_complex'];
+
+    const LESSON_META = {
+      all_chapter: {
+        id: 'all_chapter',
+        shortTitle: 'کل فصل سوم',
+        fullTitle: 'کل فصل سوم · ترکیبی هر چهار درس',
+        badge: 'جامع کل فصل',
+        desc: 'الگوهای عددی، عبارات جبری، مقداردهی عبارات جبری و حل معادله (با جواب صحیح)'
+      },
+      lesson1: {
+        id: 'lesson1',
+        shortTitle: 'درس ۱: الگوها',
+        fullTitle: 'درس اول: الگوهای عددی و مربعی',
+        badge: 'درس اول',
+        desc: 'کشف رابطه الگو، جمله بعدی، جمله nام و الگوهای مربعی درجه‌دوم'
+      },
+      lesson2: {
+        id: 'lesson2',
+        shortTitle: 'درس ۲: عبارات جبری',
+        fullTitle: 'درس دوم: عبارات جبری و ساده‌سازی',
+        badge: 'درس دوم',
+        desc: 'ساده‌سازی جملات متشابه و پخش کردن پرانتزها با ضرایب مثبت و منفی'
+      },
+      lesson3: {
+        id: 'lesson3',
+        shortTitle: 'درس ۳: مقداردهی',
+        fullTitle: 'درس سوم: مقداردهی عبارات جبری',
+        badge: 'درس سوم',
+        desc: 'جایگذاری اعداد صحیح مثبت و منفی در عبارت‌های خطی، توان‌دار و دومغیره'
+      },
+      lesson4: {
+        id: 'lesson4',
+        shortTitle: 'درس ۴: معادله',
+        fullTitle: 'درس چهارم: حل معادله (عدد صحیح)',
+        badge: 'درس چهارم',
+        desc: 'حل معادلات یک‌مرحله‌ای، دومرحله‌ای و دوطرفه پرانتزدار بدون معادلات گویا'
+      },
+      lesson5: {
+        id: 'lesson5',
+        shortTitle: 'درس ۵: مسائل کاربردی',
+        fullTitle: 'درس پنجم: مسائل کلامی و کاربردی جبر و معادله',
+        badge: 'درس پنجم',
+        desc: 'مدل‌سازی مسائل واقعی (سن، خرید، محیط و الگوهای هندسی) با جواب عدد صحیح'
+      }
+    };
+
+    const defaultStats = { totalAnswered: 0, correctCount: 0 };
+    const defaultSettings = {
+      lessonScope: 'all_chapter',
+      difficulty: 'all',
+      showHelper: true,
+      timerEnabled: true,
+      examSeconds: 240
+    };
+
+    const appState = {
+      currentView: 'dashboard',
+      stats: loadJson(STORAGE_KEYS.STATS, defaultStats),
+      settings: sanitizeSettings(loadJson(STORAGE_KEYS.SETTINGS, defaultSettings)),
+      errors: sanitizeErrors(loadJson(STORAGE_KEYS.ERRORS, [])),
+      practice: {
+        question: null,
+        userInput: '',
+        submitted: false,
+        isCorrect: false,
+        showHint: false,
+        retryErrorId: null
+      },
+      exam: {
+        questions: [],
+        answers: [],
+        currentIndex: 0,
+        selectedOptionKey: null,
+        submittedCurrent: false,
+        remainingSeconds: 240,
+        elapsedSeconds: 0,
+        timerId: null,
+        finished: false
+      },
+      lastExamResult: null,
+      reviewMode: false
+    };
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function saveJson(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (_) {}
+    }
+
+    function sanitizeSettings(raw) {
+      const s = raw && typeof raw === 'object' ? raw : {};
+      return {
+        lessonScope: LESSON_META[s.lessonScope] ? s.lessonScope : 'all_chapter',
+        difficulty: VALID_DIFFICULTIES.includes(s.difficulty) ? s.difficulty : 'all',
+        showHelper: typeof s.showHelper === 'boolean' ? s.showHelper : true,
+        timerEnabled: typeof s.timerEnabled === 'boolean' ? s.timerEnabled : true,
+        examSeconds: [120, 180, 240, 300].includes(Number(s.examSeconds)) ? Number(s.examSeconds) : 240
+      };
+    }
+
+    function sanitizeErrors(raw) {
+      return Array.isArray(raw) ? raw.filter((item) => item && typeof item === 'object') : [];
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function toFaDigits(val) {
+      const map = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(val ?? '').replace(/\d/g, (d) => map[Number(d)]);
+    }
+
+    function formatDurationFa(totalSeconds) {
+      const safe = Math.max(0, Math.floor(totalSeconds || 0));
+      const m = String(Math.floor(safe / 60)).padStart(2, '0');
+      const s = String(safe % 60).padStart(2, '0');
+      return `${toFaDigits(m)}:${toFaDigits(s)}`;
+    }
+
+    function getDifficultyLabelFa(diff) {
+      const labels = {
+        all: 'همه سطوح',
+        easy: 'ساده',
+        medium: 'متوسط',
+        mixed: 'ترکیبی',
+        very_complex: 'خیلی پیچیده ★'
+      };
+      return labels[diff] || 'متوسط';
+    }
+
+    function getDifficultyBadgeClass(diff) {
+      if (diff === 'very_complex') return 'bg-purple-100 text-elite-700 border border-purple-300';
+      if (diff === 'mixed') return 'bg-amber-100 text-amber-900 border border-amber-200';
+      if (diff === 'easy') return 'bg-emerald-50 text-emerald-700 border border-emerald-200';
+      return 'bg-slate-100 text-slate-600';
+    }
+
+    function formatLinearExpr(coeff, constant, v = 'x') {
+      const parts = [];
+      if (coeff !== 0) {
+        if (coeff === 1) parts.push(v);
+        else if (coeff === -1) parts.push(`-${v}`);
+        else parts.push(`${coeff}${v}`);
+      }
+      if (constant !== 0 || parts.length === 0) {
+        if (parts.length === 0) {
+          parts.push(`${constant}`);
+        } else if (constant > 0) {
+          parts.push(`+ ${constant}`);
+        } else {
+          parts.push(`- ${Math.abs(constant)}`);
+        }
+      }
+      return parts.join(' ');
+    }
+
+    function showToast(message, type = 'info') {
+      const banner = document.getElementById('toastBanner');
+      if (!banner) return;
+      const styles = {
+        info: 'bg-indigo-50 text-indigo-900 border-indigo-200',
+        success: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+        error: 'bg-rose-50 text-rose-900 border-rose-200',
+        warning: 'bg-amber-50 text-amber-900 border-amber-200',
+        elite: 'bg-purple-50 text-purple-950 border-purple-200'
+      };
+      banner.className = `mt-3 rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold border shadow-sm animate-card ${styles[type] || styles.info}`;
+      banner.textContent = message;
+      banner.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => banner.classList.add('hidden'), 3200);
+    }
+
+    function resolveDifficulty(diff) {
+      return diff === 'all' ? pickRandom(['easy', 'medium', 'mixed', 'very_complex']) : diff;
+    }
+
+    function buildOptions(answer, isAlgebraic, extraDistractors = []) {
+      const letters = ['الف', 'ب', 'ج', 'د'];
+      const distractors = [];
+      const seen = new Set([String(answer)]);
+
+      for (const d of extraDistractors) {
+        const key = String(d);
+        if (!seen.has(key) && distractors.length < 3) {
+          seen.add(key);
+          distractors.push(d);
+        }
+      }
+
+      if (!isAlgebraic) {
+        const base = Number(answer);
+        const candidates = [-base, base + 1, base - 1, base + 2, base - 2, base + 4, base - 4];
+        for (const c of candidates) {
+          if (distractors.length >= 3) break;
+          if (!seen.has(String(c))) {
+            seen.add(String(c));
+            distractors.push(c);
+          }
+        }
+        let guard = 0;
+        while (distractors.length < 3 && guard < 40) {
+          guard++;
+          const c = base + randInt(-9, 9);
+          if (!seen.has(String(c))) {
+            seen.add(String(c));
+            distractors.push(c);
+          }
+        }
+      } else {
+        const fallback = ['x + 2', '2x - 1', '3x + 4', 'n + 3'];
+        for (const f of fallback) {
+          if (distractors.length >= 3) break;
+          if (!seen.has(f)) {
+            seen.add(f);
+            distractors.push(f);
+          }
+        }
+      }
+
+      return shuffleArray([answer, ...distractors.slice(0, 3)]).map((val, idx) => ({
+        key: letters[idx],
+        value: val
+      }));
+    }
+
+    function generateLesson1(diff, numericOnly) {
+      const d = resolveDifficulty(diff);
+      if (d === 'very_complex') {
+        const c = pickRandom([-3, -2, -1, 1, 2, 3, 4]);
+        const targetN = randInt(6, 10);
+        const terms = [1, 2, 3, 4].map((n) => n * n + c);
+        const ans = targetN * targetN + c;
+        const rule = c >= 0 ? `n² + ${c}` : `n² - ${Math.abs(c)}`;
+        const q = {
+          lessonId: 'lesson1',
+          difficulty: 'very_complex',
+          optionType: 'number',
+          promptText: `جمله ${toFaDigits(targetN)}ام الگوی مربعی زیر را بیابید:`,
+          narrative: `الگو: ${terms.join(' ، ')} ، ...`,
+          expression: `${rule}  (n = ${targetN})`,
+          answer: ans,
+          helperSummary: `ضابطه الگو ${rule} است؛ با قرار دادن n = ${targetN} داریم: ${targetN}² ${c >= 0 ? `+ ${c}` : `- ${Math.abs(c)}`} = ${ans}.`,
+          explanationSteps: [
+            `ابتدا مربع شماره جمله را حساب می‌کنیم: ${targetN}² = ${targetN * targetN}.`,
+            `سپس عدد ثابت را اعمال می‌کنیم: ${targetN * targetN} ${c >= 0 ? `+ ${c}` : `- ${Math.abs(c)}`} = ${ans}.`
+          ]
+        };
+        q.options = buildOptions(ans, false, [(targetN - 1) ** 2 + c, targetN * 2 + c, ans + 2]);
+        return q;
+      }
+
+      if (!numericOnly && d === 'mixed') {
+        const a = randInt(2, 5);
+        const b = randInt(1, 6);
+        const ans = `${a}n ${b >= 0 ? `+ ${b}` : ''}`;
+        const terms = [1, 2, 3, 4].map((n) => a * n + b);
+        const q = {
+          lessonId: 'lesson1',
+          difficulty: 'mixed',
+          optionType: 'algebraic',
+          promptText: 'رابطه کلی (جمله nام) الگوی زیر کدام است؟',
+          narrative: '',
+          expression: `${terms.join(' , ')} , ...`,
+          answer: ans,
+          helperSummary: `اختلاف جملات ثابت و برابر ${a} است؛ پس ضریب n برابر ${a} می‌باشد.`,
+          explanationSteps: [
+            `اختلاف هر جمله با جمله قبلی برابر ${a} است.`,
+            `برای n = 1 مقدار ${a}×1 = ${a} است که با ${terms[0]} به اندازه +${b} فاصله دارد.`
+          ]
+        };
+        q.options = buildOptions(ans, true, [`${a + 1}n + ${b}`, `${a}n - ${b}`, `${a}n + ${b + 2}`]);
+        return q;
+      }
+
+      const start = randInt(2, 12);
+      const step = pickRandom([2, 3, 4, 5, 6]);
+      const terms = [0, 1, 2, 3].map((i) => start + i * step);
+      const ans = start + 4 * step;
+      const q = {
+        lessonId: 'lesson1',
+        difficulty: d === 'all' ? 'easy' : d,
+        optionType: 'number',
+        promptText: 'جمله بعدی الگوی عددی زیر کدام است؟',
+        narrative: '',
+        expression: `${terms.join(' , ')} , ؟`,
+        answer: ans,
+        helperSummary: `در این الگوی خطی، هر بار ${step} واحد به جمله قبلی اضافه می‌شود.`,
+        explanationSteps: [
+          `اختلاف جملات متوالی برابر ${step} است.`,
+          `جمله بعدی: ${terms[3]} + ${step} = ${ans}.`
+        ]
+      };
+      q.options = buildOptions(ans, false, [ans + step, ans - step, terms[3] + 1]);
+      return q;
+    }
+
+    function generateLesson2(diff, numericOnly) {
+      const d = resolveDifficulty(diff);
+      const v = pickRandom(['x', 'a', 'y']);
+
+      if (d === 'very_complex') {
+        const m = pickRandom([2, 3, -2]);
+        const a = pickRandom([2, 3]);
+        const b = pickRandom([-3, -2, 2, 3]);
+        const k = pickRandom([2, 3]);
+        const c = pickRandom([1, 2]);
+        const dVal = pickRandom([-4, -2, 2, 4]);
+        let coeff = m * a - k * c;
+        if (coeff === 0) coeff = 2;
+        const constant = m * b - k * dVal;
+        const expr = `${m}(${formatLinearExpr(a, b, v)}) - ${k}(${formatLinearExpr(c, dVal, v)})`;
+        const ans = numericOnly ? coeff : formatLinearExpr(coeff, constant, v);
+
+        const q = {
+          lessonId: 'lesson2',
+          difficulty: 'very_complex',
+          optionType: numericOnly ? 'number' : 'algebraic',
+          promptText: numericOnly
+            ? `پس از پخش دو پرانتز و ساده‌سازی، ضریب (${v}) کدام است؟`
+            : 'پرانتزها را باز کرده و عبارت زیر را ساده کنید:',
+          narrative: 'دقت کنید ضریب منفی پشت پرانتز دوم در هر دو جمله داخل ضرب می‌شود.',
+          expression: expr,
+          answer: ans,
+          helperSummary: `پخش اول: ${m * a}${v} ${m * b >= 0 ? `+ ${m * b}` : `- ${Math.abs(m * b)}`} و پخش دوم: ${-k * c}${v} ${-k * dVal >= 0 ? `+ ${-k * dVal}` : `- ${Math.abs(-k * dVal)}`}.`,
+          explanationSteps: [
+            `پرانتز اول در ${m} ضرب می‌شود.`,
+            `پرانتز دوم در -${k} ضرب می‌شود (علامت جمله‌های داخل قرینه می‌شود).`,
+            `جمله‌های متشابه با هم جمع می‌شوند.`
+          ]
+        };
+        q.options = numericOnly
+          ? buildOptions(ans, false, [coeff + k * c, -coeff, coeff + 2])
+          : buildOptions(ans, true, [
+              formatLinearExpr(coeff, m * b + k * dVal, v),
+              formatLinearExpr(m * a + k * c, constant, v),
+              formatLinearExpr(coeff, -constant, v)
+            ]);
+        return q;
+      }
+
+      const a = randInt(2, 6);
+      const b = randInt(2, 6);
+      const c = randInt(-6, 8);
+      const e = randInt(-6, 8);
+      const coeff = a + b;
+      const constant = c + e;
+      const expr = `${a}${v} ${c >= 0 ? `+ ${c}` : `- ${Math.abs(c)}`} + ${b}${v} ${e >= 0 ? `+ ${e}` : `- ${Math.abs(e)}`}`;
+      const ans = numericOnly ? coeff : formatLinearExpr(coeff, constant, v);
+
+      const q = {
+        lessonId: 'lesson2',
+        difficulty: d === 'all' ? 'medium' : d,
+        optionType: numericOnly ? 'number' : 'algebraic',
+        promptText: numericOnly ? `ضریب ساده‌شده ${v} کدام است؟` : 'عبارت جبری زیر را ساده کنید:',
+        narrative: '',
+        expression: expr,
+        answer: ans,
+        helperSummary: `جمله‌های متشابه ${v}: ${a}${v} + ${b}${v} = ${coeff}${v} و عددهای ثابت: ${c} + (${e}) = ${constant}.`,
+        explanationSteps: [
+          `جمله‌های دارای ${v} را جمع می‌کنیم: ${a} + ${b} = ${coeff}.`,
+          `عددهای ثابت را جمع می‌کنیم: ${c} + (${e}) = ${constant}.`
+        ]
+      };
+      q.options = numericOnly
+        ? buildOptions(ans, false, [coeff + 1, coeff - 1, a])
+        : buildOptions(ans, true, [
+            formatLinearExpr(coeff, c - e, v),
+            formatLinearExpr(a, constant, v),
+            formatLinearExpr(coeff + 1, constant, v)
+          ]);
+      return q;
+    }
+
+    function generateLesson3(diff) {
+      const d = resolveDifficulty(diff);
+      if (d === 'very_complex') {
+        const a = pickRandom([-2, 2, 3]);
+        const b = pickRandom([-3, -2, 2, 3]);
+        const c = randInt(-5, 6);
+        const x = pickRandom([-3, -2]);
+        const y = pickRandom([-2, 2, 3]);
+        const ans = a * (x * x) + b * y + c;
+        const expr = `${a}x² ${b >= 0 ? `+ ${b}y` : `- ${Math.abs(b)}y`} ${c >= 0 ? `+ ${c}` : `- ${Math.abs(c)}`}`;
+        const q = {
+          lessonId: 'lesson3',
+          difficulty: 'very_complex',
+          optionType: 'number',
+          promptText: 'مقدار عددی عبارت توان‌دار زیر را بیابید:',
+          narrative: '',
+          expression: `${expr}   (x = ${x} , y = ${y})`,
+          answer: ans,
+          helperSummary: `توان دوم عدد منفی مثبت است: (${x})² = +${x * x}.`,
+          explanationSteps: [
+            `ابتدا x² = (${x})² = ${x * x} را می‌یابیم.`,
+            `سپس ضرب‌ها و در نهایت جمع و تفریق را انجام می‌دهیم: حاصل = ${ans}.`
+          ]
+        };
+        q.options = buildOptions(ans, false, [a * (-x * x) + b * y + c, -ans, ans + 3]);
+        return q;
+      }
+
+      const a = randInt(2, 5);
+      const b = randInt(-6, 7);
+      const x = pickRandom([-4, -3, -2, 2, 3, 4]);
+      const ans = a * x + b;
+      const expr = `${a}x ${b >= 0 ? `+ ${b}` : `- ${Math.abs(b)}`}`;
+      const q = {
+        lessonId: 'lesson3',
+        difficulty: d === 'all' ? 'easy' : d,
+        optionType: 'number',
+        promptText: 'عبارت جبری زیر را مقداردهی کنید:',
+        narrative: '',
+        expression: `${expr}   (x = ${x})`,
+        answer: ans,
+        helperSummary: `ابتدا ${a} × (${x}) = ${a * x} و سپس با ${b} جمع می‌شود.`,
+        explanationSteps: [
+          `به جای x عدد ${x} قرار می‌دهیم.`,
+          `حاصل نهایی برابر ${ans} است.`
+        ]
+      };
+      q.options = buildOptions(ans, false, [a * x - b, -ans, ans + 2]);
+      return q;
+    }
+
+    function generateLesson4(diff) {
+      const d = resolveDifficulty(diff);
+      const v = pickRandom(['x', 'y']);
+
+      if (d === 'very_complex') {
+        const diffCoeff = pickRandom([2, 3, -2]);
+        const m = pickRandom([2, -2]);
+        const k = m + diffCoeff;
+        const xVal = randInt(-5, 6) || -2;
+        const a = randInt(-3, 4) || 2;
+        const b = randInt(-3, 4) || -2;
+        const c = diffCoeff * xVal + k * a - m * b;
+        const lhs = `${k}(${formatLinearExpr(1, a, v)})`;
+        const rhs = `${m}(${formatLinearExpr(1, b, v)}) ${c >= 0 ? `+ ${c}` : `- ${Math.abs(c)}`}`;
+        const q = {
+          lessonId: 'lesson4',
+          difficulty: 'very_complex',
+          optionType: 'number',
+          promptText: 'معادله دوطرفه پرانتزدار زیر را حل کنید:',
+          narrative: '',
+          expression: `${lhs} = ${rhs}  ←  ${v} = ؟`,
+          answer: xVal,
+          helperSummary: `ابتدا پرانتزهای دو طرف را باز کنید، سپس مجهول‌ها را یک طرف و معلوم‌ها را طرف دیگر ببرید.`,
+          explanationSteps: [
+            `ضرایب بیرون پرانتزها را در جملات داخل ضرب می‌کنیم.`,
+            `با ساده‌سازی و تقسیم بر ضریب ${v}، مقدار ${v} = ${xVal} به‌دست می‌آید.`
+          ]
+        };
+        q.options = buildOptions(xVal, false, [-xVal, xVal + 1, xVal - 1]);
+        return q;
+      }
+
+      const a = randInt(2, 5);
+      const xVal = randInt(-6, 7) || 3;
+      const b = randInt(-8, 9);
+      const total = a * xVal + b;
+      const q = {
+        lessonId: 'lesson4',
+        difficulty: d === 'all' ? 'medium' : d,
+        optionType: 'number',
+        promptText: 'مقدار صحیح مجهول را در معادله زیر بیابید:',
+        narrative: '',
+        expression: `${formatLinearExpr(a, b, v)} = ${total}`,
+        answer: xVal,
+        helperSummary: `ابتدا ${b} را به طرف دیگر منتقل کنید و سپس دو طرف را بر ${a} تقسیم نمایید.`,
+        explanationSteps: [
+          `معادله را به صورت ${a}${v} = ${total - b} می‌نویسیم.`,
+          `تقسیم بر ${a} می‌دهد: ${v} = ${xVal}.`
+        ]
+      };
+      q.options = buildOptions(xVal, false, [-xVal, xVal + 1, xVal - 2]);
+      return q;
+    }
+
+    function generateLesson5(diff) {
+      const d = resolveDifficulty(diff);
+      const scenarios = [
+        () => {
+          const x = randInt(9, 15);
+          const diffAge = randInt(4, 9);
+          const sum = 2 * x + diffAge;
+          return {
+            promptText: 'مسئله کلامی سن (مدل‌سازی با معادله):',
+            narrative: `مجموع سن سارا و برادرش ${sum} سال است و برادرش ${diffAge} سال از او بزرگ‌تر است. سن سارا چند سال است؟`,
+            expression: `x + (x + ${diffAge}) = ${sum}  ←  x = ؟`,
+            answer: x,
+            helperSummary: `معادله 2x + ${diffAge} = ${sum} را بنویسید و حل کنید.`,
+            explanationSteps: [
+              `سن سارا را x در نظر می‌گیریم؛ پس سن برادرش x + ${diffAge} است.`,
+              `2x + ${diffAge} = ${sum} ⇒ 2x = ${sum - diffAge} ⇒ x = ${x}.`
+            ]
+          };
+        },
+        () => {
+          const price = randInt(12, 25);
+          const count = randInt(3, 6);
+          const discount = randInt(5, 15);
+          const paid = count * price - discount;
+          return {
+            promptText: 'مسئله کلامی خرید و تخفیف:',
+            narrative: `علی ${count} دفترچه هم‌قیمت خرید و ${discount} هزار تومان تخفیف گرفت و در مجموع ${paid} هزار تومان پرداخت کرد. قیمت هر دفترچه چند هزار تومان بوده است؟`,
+            expression: `${count}x - ${discount} = ${paid}  ←  x = ؟`,
+            answer: price,
+            helperSummary: `ابتدا تخفیف را به مبلغ پرداختی اضافه کنید و سپس بر تعداد دفترچه‌ها تقسیم نمایید.`,
+            explanationSteps: [
+              `${count}x = ${paid} + ${discount} = ${paid + discount}.`,
+              `x = ${paid + discount} ÷ ${count} = ${price}.`
+            ]
+          };
+        },
+        () => {
+          const width = randInt(6, 14);
+          const extra = randInt(3, 8);
+          const perimeter = 2 * (width + width + extra);
+          return {
+            promptText: 'مسئله کلامی محیط مستطیل:',
+            narrative: `طول یک مستطیل ${extra} واحد از عرض آن بیشتر و محیطش ${perimeter} واحد است. عرض مستطیل چند واحد است؟`,
+            expression: `2(x + x + ${extra}) = ${perimeter}  ←  x = ؟`,
+            answer: width,
+            helperSummary: `نصف محیط برابر طول + عرض است: 2x + ${extra} = ${perimeter / 2}.`,
+            explanationSteps: [
+              `محیط مستطیل را بر ۲ تقسیم می‌کنیم: x + (x + ${extra}) = ${perimeter / 2}.`,
+              `4x = ${perimeter - 2 * extra} ⇒ x = ${width}.`
+            ]
+          };
+        },
+        () => {
+          const base = randInt(4, 9);
+          const k = d === 'very_complex' ? 3 : 2;
+          const bonus = randInt(5, 14);
+          const total = k * base + bonus;
+          return {
+            promptText: 'مسئله کلامی پس‌انداز و الگو:',
+            narrative: `مبلغ پس‌انداز نیما ${bonus} هزار تومان و پس‌انداز زهرا ${k} برابر پس‌انداز نیما است. اگر جمع پس‌انداز آن‌ها ${total} هزار تومان باشد، پس‌انداز نیما چند هزار تومان است؟`,
+            expression: `x + ${k}x = ${total}  ←  x = ؟`,
+            answer: base,
+            helperSummary: `جمله‌های متشابه را جمع کنید: ${k + 1}x = ${total}.`,
+            explanationSteps: [
+              `پس‌انداز نیما x و پس‌انداز زهرا ${k}x است.`,
+              `${k + 1}x = ${total} ⇒ x = ${base}.`
+            ]
+          };
+        }
+      ];
+
+      const sc = pickRandom(scenarios)();
+      const q = {
+        lessonId: 'lesson5',
+        difficulty: d === 'all' ? 'medium' : d,
+        optionType: 'number',
+        ...sc
+      };
+      q.options = buildOptions(q.answer, false, [q.answer + 2, Math.max(1, q.answer - 2), q.answer + 5]);
+      return q;
+    }
+
+    function generateQuestion(scope, diff, numericOnly = false) {
+      const target = scope === 'all_chapter' ? pickRandom(['lesson1', 'lesson2', 'lesson3', 'lesson4', 'lesson5']) : scope;
+      if (target === 'lesson1') return generateLesson1(diff, numericOnly);
+      if (target === 'lesson2') return generateLesson2(diff, numericOnly);
+      if (target === 'lesson3') return generateLesson3(diff);
+      if (target === 'lesson4') return generateLesson4(diff);
+      return generateLesson5(diff);
+    }
+
+    function generateTenQuestions(scope, diff) {
+      const seq = scope === 'all_chapter'
+        ? shuffleArray(['lesson1', 'lesson1', 'lesson2', 'lesson2', 'lesson3', 'lesson3', 'lesson4', 'lesson4', 'lesson5', 'lesson5'])
+        : new Array(10).fill(scope);
+      return seq.map((lesson) => generateQuestion(lesson, diff, false));
+    }
+
+    function diagnoseError(question, userAnswer) {
+      if (question.lessonId === 'lesson1') return 'اختلاف جمله‌ها یا ضابطه توان دوم شماره جمله (n²) را دوباره بررسی کنید.';
+      if (question.lessonId === 'lesson2') return 'دقت کنید ضریب منفی پشت پرانتز علامت همه جمله‌های داخل را قرینه می‌کند.';
+      if (question.lessonId === 'lesson3') return 'عدد منفی را داخل پرانتز بگذارید؛ توان دوم عدد منفی مثبت (+) است.';
+      if (question.lessonId === 'lesson5') return 'ابتدا رابطه کلامی را به معادله جبری تبدیل کنید، جملات متشابه را ساده کنید و سپس مجهول را بیابید.';
+      if (userAnswer === -question.answer) return 'قدر مطلق جواب درست است اما علامت انتقال یا تقسیم اشتباه شد.';
+      return 'ابتدا عدد ثابت را به طرف دیگر منتقل کنید و سپس دو طرف را بر ضریب متغیر تقسیم نمایید.';
+    }
+
+    function recordOutcome(question, userAnswer, isCorrect) {
+      appState.stats.totalAnswered += 1;
+      if (isCorrect) {
+        appState.stats.correctCount += 1;
+      } else {
+        const record = {
+          id: `err_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          lessonId: question.lessonId,
+          difficulty: question.difficulty,
+          expression: question.expression,
+          rawQuestion: question,
+          userAnswer,
+          correctAnswer: question.answer,
+          reason: diagnoseError(question, userAnswer)
+        };
+        appState.errors.unshift(record);
+        saveJson(STORAGE_KEYS.ERRORS, appState.errors.slice(0, 50));
+      }
+      saveJson(STORAGE_KEYS.STATS, appState.stats);
+    }
+
+    function navigateTo(view) {
+      if (appState.currentView === 'exam' && view !== 'exam') stopExamTimer();
+      appState.currentView = view;
+      updateHeader();
+      renderView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateHeader() {
+      const isDash = appState.currentView === 'dashboard';
+      document.getElementById('headerBackBtn').classList.toggle('hidden', isDash);
+      document.getElementById('headerHomeBtn').classList.toggle('hidden', isDash);
+      const lesson = LESSON_META[appState.settings.lessonScope] || LESSON_META.all_chapter;
+      const diff = getDifficultyLabelFa(appState.settings.difficulty);
+      document.getElementById('headerSubtitle').textContent = `${lesson.shortTitle} · ${diff}`;
+    }
+
+    function renderView() {
+      const container = document.getElementById('mainContent');
+      if (!container) return;
+      if (appState.currentView === 'dashboard') container.innerHTML = renderDashboard();
+      else if (appState.currentView === 'settings') container.innerHTML = renderSettings();
+      else if (appState.currentView === 'practice') container.innerHTML = renderPractice();
+      else if (appState.currentView === 'exam') container.innerHTML = renderExam();
+      else if (appState.currentView === 'result') container.innerHTML = renderResult();
+      else if (appState.currentView === 'errors') container.innerHTML = renderErrors();
+    }
+
+    function selectScope(scope) {
+      appState.settings.lessonScope = scope;
+      saveJson(STORAGE_KEYS.SETTINGS, appState.settings);
+      updateHeader();
+      renderView();
+      showToast(`محدوده روی «${LESSON_META[scope].shortTitle}» تنظیم شد.`, 'success');
+    }
+
+    function selectDifficulty(diff) {
+      if (!VALID_DIFFICULTIES.includes(diff)) return;
+      appState.settings.difficulty = diff;
+      saveJson(STORAGE_KEYS.SETTINGS, appState.settings);
+      updateHeader();
+      renderView();
+      showToast(`سطح روی «${getDifficultyLabelFa(diff)}» تنظیم شد.`, diff === 'very_complex' ? 'elite' : 'success');
+    }
+
+    function renderDashboard() {
+      const { totalAnswered, correctCount } = appState.stats;
+      const acc = totalAnswered > 0 ? Math.round((correctCount / totalAnswered) * 100) : 0;
+      const scope = appState.settings.lessonScope;
+      const diff = appState.settings.difficulty;
+      const lesson = LESSON_META[scope] || LESSON_META.all_chapter;
+
+      const scopes = [
+        { id: 'all_chapter', title: 'کل فصل سوم (یکجا)', sub: 'ترکیب هر پنج درس' },
+        { id: 'lesson1', title: 'درس ۱: الگوهای عددی', sub: 'خطی و مربعی' },
+        { id: 'lesson2', title: 'درس ۲: عبارات جبری', sub: 'ساده‌سازی و پرانتز' },
+        { id: 'lesson3', title: 'درس ۳: مقداردهی', sub: 'توان‌دار و دومغیره' },
+        { id: 'lesson4', title: 'درس ۴: معادله', sub: 'جواب عدد صحیح' },
+        { id: 'lesson5', title: 'درس ۵: مسائل کاربردی', sub: 'مسائل کلامی و واقعی' }
+      ];
+
+      const levels = [
+        { id: 'all', label: 'همه سطوح' },
+        { id: 'easy', label: 'ساده' },
+        { id: 'medium', label: 'متوسط' },
+        { id: 'mixed', label: 'ترکیبی' },
+        { id: 'very_complex', label: 'خیلی پیچیده ★' }
+      ];
+
+      return `
+        <section class="space-y-4 animate-card">
+          <div class="bg-white border border-slate-200/85 rounded-3xl p-4 sm:p-5 shadow-2xs">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h2 class="text-sm sm:text-base font-extrabold text-slate-900">انتخاب درس یا کل فصل</h2>
+              <span class="text-[11px] font-bold bg-indigo-50 text-brand-700 px-2.5 py-1 rounded-full">${lesson.badge}</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${scopes.map((s, idx) => {
+                const active = scope === s.id;
+                return `
+                  <button type="button" onclick="selectScope('${s.id}')" class="${idx === 0 ? 'sm:col-span-2' : ''} touch-btn text-right p-3.5 rounded-2xl border-2 ${active ? 'bg-indigo-50 border-brand-600' : 'bg-slate-50 border-slate-200'}">
+                    <div class="text-xs sm:text-sm font-extrabold ${active ? 'text-brand-800' : 'text-slate-900'}">${s.title}</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">${s.sub}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="mt-4 pt-3.5 border-t border-slate-100">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold text-slate-800">سطح دشواری:</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${getDifficultyBadgeClass(diff)}">${getDifficultyLabelFa(diff)}</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${levels.map((l) => {
+                  const active = diff === l.id;
+                  const cls = active && l.id === 'very_complex'
+                    ? 'bg-elite-700 text-white border-elite-700'
+                    : active
+                    ? 'bg-brand-600 text-white border-brand-600'
+                    : l.id === 'very_complex'
+                    ? 'bg-purple-50 text-elite-700 border-purple-200'
+                    : 'bg-slate-100 text-slate-700 border-slate-200';
+                  return `<button type="button" onclick="selectDifficulty('${l.id}')" class="touch-btn px-3 py-2 rounded-xl border text-xs font-extrabold ${cls}">${l.label}</button>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-gradient-to-br ${diff === 'very_complex' ? 'from-elite-700 via-brand-600 to-tealEdu-600' : 'from-brand-600 via-brand-500 to-tealEdu-500'} text-white rounded-3xl p-5 sm:p-6 shadow-md">
+            <span class="inline-block text-[11px] font-bold bg-white/20 px-3 py-1 rounded-full mb-2">${lesson.fullTitle}</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold">آزمون ۱۰ سوالی چهارگزینه‌ای</h2>
+            <p class="text-xs sm:text-sm text-indigo-50 mt-1.5">${lesson.desc}</p>
+            <button type="button" onclick="startExam()" class="mt-4 w-full touch-btn py-3.5 rounded-2xl bg-white hover:bg-indigo-50 text-brand-700 font-extrabold text-sm sm:text-base">
+              شروع آزمون ۱۰ سوالی ←
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="bg-white border border-slate-200 rounded-2xl p-3 text-center">
+              <div class="text-xl font-extrabold text-slate-900 tabular-nums-fa">${toFaDigits(totalAnswered)}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">کل پاسخ‌ها</div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-3 text-center">
+              <div class="text-xl font-extrabold text-tealEdu-600 tabular-nums-fa">${toFaDigits(acc)}٪</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">دقت</div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-3 text-center">
+              <div class="text-xl font-extrabold text-coralErr-600 tabular-nums-fa">${toFaDigits(appState.errors.length)}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">خطاها</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" onclick="startPractice()" class="touch-btn bg-white hover:bg-indigo-50 border border-slate-200 rounded-3xl p-4 text-right font-extrabold text-sm text-slate-900">
+              تمرین گام‌به‌گام (عددی) ←
+            </button>
+            <button type="button" onclick="navigateTo('errors')" class="touch-btn bg-white hover:bg-rose-50 border border-slate-200 rounded-3xl p-4 text-right font-extrabold text-sm text-slate-900">
+              دفترچه خطا (${toFaDigits(appState.errors.length)}) ←
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSettings() {
+      const s = appState.settings;
+      return `
+        <section class="space-y-4 animate-card">
+          <div class="bg-white border border-slate-200 rounded-3xl p-4 sm:p-5 space-y-3">
+            <h2 class="text-base font-extrabold text-slate-900">تنظیمات تایمر آزمون</h2>
+            <div class="flex items-center justify-between">
+              <span class="text-sm text-slate-700">فعال بودن تایمر شمارش معکوس</span>
+              <button type="button" onclick="toggleTimer()" class="touch-btn px-4 py-2 rounded-xl text-xs font-extrabold ${s.timerEnabled ? 'bg-tealEdu-600 text-white' : 'bg-slate-200 text-slate-700'}">
+                ${s.timerEnabled ? 'روشن' : 'خاموش'}
+              </button>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              ${[120, 180, 240, 300].map((sec) => `
+                <button type="button" onclick="setExamSeconds(${sec})" class="touch-btn py-2.5 rounded-2xl text-xs font-bold border ${s.examSeconds === sec ? 'bg-brand-600 text-white border-brand-600' : 'bg-slate-50 text-slate-700 border-slate-200'}">
+                  ${toFaDigits(sec / 60)} دقیقه
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-3xl p-4 sm:p-5 flex items-center justify-between">
+            <span class="text-sm font-bold text-slate-800">بازنشانی آمار و خطاها</span>
+            <button type="button" onclick="resetAllData()" class="touch-btn px-4 py-2 rounded-xl bg-rose-50 text-coralErr-600 border border-rose-200 text-xs font-bold">
+              ریست کامل
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    function toggleTimer() {
+      appState.settings.timerEnabled = !appState.settings.timerEnabled;
+      saveJson(STORAGE_KEYS.SETTINGS, appState.settings);
+      renderView();
+    }
+
+    function setExamSeconds(sec) {
+      appState.settings.examSeconds = sec;
+      saveJson(STORAGE_KEYS.SETTINGS, appState.settings);
+      renderView();
+    }
+
+    function resetAllData() {
+      appState.stats = { ...defaultStats };
+      appState.errors = [];
+      saveJson(STORAGE_KEYS.STATS, appState.stats);
+      saveJson(STORAGE_KEYS.ERRORS, appState.errors);
+      renderView();
+      showToast('آمار و دفترچه خطا پاک شدند.', 'info');
+    }
+
+    function startPractice(customQ = null, retryErrorId = null) {
+      appState.practice = {
+        question: customQ || generateQuestion(appState.settings.lessonScope, appState.settings.difficulty, true),
+        userInput: '',
+        submitted: false,
+        isCorrect: false,
+        showHint: false,
+        retryErrorId
+      };
+      navigateTo('practice');
+    }
+
+    function renderPractice() {
+      const p = appState.practice;
+      const q = p.question || generateQuestion(appState.settings.lessonScope, appState.settings.difficulty, true);
+      p.question = q;
+      const keys = ['7', '8', '9', '4', '5', '6', '1', '2', '3'];
+
+      return `
+        <section class="space-y-3.5 animate-card">
+          <div class="bg-white border border-slate-200 rounded-3xl p-4 sm:p-6 shadow-xs">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="font-bold text-brand-700">${LESSON_META[q.lessonId].badge} · ${q.promptText}</span>
+              <span class="px-2.5 py-0.5 rounded-full font-extrabold ${getDifficultyBadgeClass(q.difficulty)}">${getDifficultyLabelFa(q.difficulty)}</span>
+            </div>
+            ${q.narrative ? `<p class="text-xs text-slate-700 bg-amber-50 border border-amber-200 rounded-2xl p-3 mb-3">${q.narrative}</p>` : ''}
+            <div class="text-center my-3">
+              <span class="math-expr inline-block py-3 px-5 rounded-2xl bg-slate-50 border border-slate-200 text-xl sm:text-2xl font-extrabold text-slate-900">${q.expression}</span>
+            </div>
+            <div class="text-center">
+              <button type="button" onclick="togglePracticeHint()" class="touch-btn px-3.5 py-2 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold">
+                ${p.showHint ? 'پنهان کردن راهنما' : 'نمایش راهنما'}
+              </button>
+            </div>
+            ${(p.showHint || p.submitted) ? `
+              <div class="mt-3 bg-indigo-50 border border-indigo-200 rounded-2xl p-3 text-xs text-slate-700">
+                <div class="font-extrabold text-brand-700 mb-1">${q.helperSummary}</div>
+                <ol class="list-decimal list-inside space-y-1">${q.explanationSteps.map((s) => `<li>${s}</li>`).join('')}</ol>
+              </div>
+            ` : ''}
+          </div>
+
+          ${p.submitted ? `
+            <div class="rounded-3xl border p-4 ${p.isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-950' : 'bg-rose-50 border-rose-200 text-rose-950'}">
+              <div class="font-extrabold text-base">${p.isCorrect ? 'آفرین! پاسخ درست است.' : `پاسخ اشتباه بود؛ جواب درست: ${q.answer}`}</div>
+              ${!p.isCorrect ? `<p class="text-xs mt-1.5">${diagnoseError(q, Number(p.userInput))}</p>` : ''}
+              <button type="button" onclick="startPractice()" class="mt-4 w-full touch-btn py-3.5 rounded-2xl bg-brand-600 text-white font-extrabold text-sm">سوال بعدی ←</button>
+            </div>
+          ` : `
+            <div class="bg-slate-50 border border-slate-200 rounded-3xl p-3.5">
+              <div class="flex items-center justify-between bg-white border border-slate-200 rounded-2xl px-4 py-2.5 mb-3">
+                <span class="text-xs text-slate-500">پاسخ شما:</span>
+                <span class="math-expr text-xl font-bold text-slate-900">${p.userInput || '—'}</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2" dir="ltr">
+                ${keys.map((k) => `<button type="button" onclick="pressPracticeKey('${k}')" class="touch-btn h-12 rounded-2xl bg-white border border-slate-200 text-lg font-bold math-expr">${k}</button>`).join('')}
+                <button type="button" onclick="pressPracticeKey('neg')" class="touch-btn h-12 rounded-2xl bg-amber-50 border border-amber-200 text-lg font-extrabold text-amber-800 math-expr">(-)</button>
+                <button type="button" onclick="pressPracticeKey('0')" class="touch-btn h-12 rounded-2xl bg-white border border-slate-200 text-lg font-bold math-expr">0</button>
+                <button type="button" onclick="pressPracticeKey('back')" class="touch-btn h-12 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 font-bold">⌫</button>
+              </div>
+              <button type="button" onclick="pressPracticeKey('submit')" class="mt-3 w-full touch-btn py-3.5 rounded-2xl bg-brand-600 text-white font-extrabold text-sm">بررسی پاسخ</button>
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function togglePracticeHint() {
+      appState.practice.showHint = !appState.practice.showHint;
+      renderView();
+    }
+
+    function pressPracticeKey(key) {
+      const p = appState.practice;
+      if (p.submitted) return;
+      if (key === 'submit') {
+        if (!p.userInput || p.userInput === '-') {
+          showToast('ابتدا یک عدد وارد کنید.', 'warning');
+          return;
+        }
+        const val = Number(p.userInput);
+        const isCorrect = val === Number(p.question.answer);
+        p.submitted = true;
+        p.isCorrect = isCorrect;
+        recordOutcome(p.question, val, isCorrect);
+        if (isCorrect && p.retryErrorId) {
+          appState.errors = appState.errors.filter((e) => e.id !== p.retryErrorId);
+          saveJson(STORAGE_KEYS.ERRORS, appState.errors);
+        }
+        renderView();
+        return;
+      }
+      if (key === 'back') p.userInput = p.userInput.slice(0, -1);
+      else if (key === 'neg') p.userInput = p.userInput.startsWith('-') ? p.userInput.slice(1) : `-${p.userInput}`;
+      else if (p.userInput.length < 5) p.userInput = p.userInput === '0' ? key : `${p.userInput}${key}`;
+      renderView();
+    }
+
+    function startExam() {
+      stopExamTimer();
+      appState.exam = {
+        questions: generateTenQuestions(appState.settings.lessonScope, appState.settings.difficulty),
+        answers: new Array(10).fill(null),
+        currentIndex: 0,
+        selectedOptionKey: null,
+        submittedCurrent: false,
+        remainingSeconds: appState.settings.examSeconds,
+        elapsedSeconds: 0,
+        timerId: null,
+        finished: false
+      };
+      navigateTo('exam');
+      if (appState.settings.timerEnabled) {
+        appState.exam.timerId = setInterval(() => {
+          if (appState.currentView !== 'exam' || appState.exam.finished) return stopExamTimer();
+          appState.exam.remainingSeconds -= 1;
+          appState.exam.elapsedSeconds += 1;
+          const el = document.getElementById('examTimerDisplay');
+          if (el) el.textContent = formatDurationFa(appState.exam.remainingSeconds);
+          if (appState.exam.remainingSeconds <= 0) finishExam(true);
+        }, 1000);
+      }
+    }
+
+    function stopExamTimer() {
+      if (appState.exam.timerId) {
+        clearInterval(appState.exam.timerId);
+        appState.exam.timerId = null;
+      }
+    }
+
+    function renderExam() {
+      const ex = appState.exam;
+      const q = ex.questions[ex.currentIndex];
+      if (!q) return '';
+      const isSub = ex.submittedCurrent;
+      const chosen = isSub ? q.options.find((o) => o.key === ex.selectedOptionKey) : null;
+      const isRight = Boolean(chosen && String(chosen.value) === String(q.answer));
+
+      return `
+        <section class="space-y-3.5 animate-card">
+          <div class="bg-white border border-slate-200 rounded-2xl p-3.5 flex items-center justify-between text-xs font-bold">
+            <span class="tabular-nums-fa">سوال ${toFaDigits(ex.currentIndex + 1)} از ${toFaDigits(ex.questions.length)}</span>
+            ${appState.settings.timerEnabled ? `<span id="examTimerDisplay" class="tabular-nums-fa bg-slate-100 px-2.5 py-1 rounded-xl">${formatDurationFa(ex.remainingSeconds)}</span>` : ''}
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-3xl p-4 sm:p-6 shadow-xs">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="font-bold text-brand-700">${LESSON_META[q.lessonId].badge} · ${q.promptText}</span>
+              <span class="px-2.5 py-0.5 rounded-full font-extrabold ${getDifficultyBadgeClass(q.difficulty)}">${getDifficultyLabelFa(q.difficulty)}</span>
+            </div>
+            ${q.narrative ? `<p class="text-xs text-slate-700 bg-amber-50 border border-amber-200 rounded-2xl p-3 mb-3">${q.narrative}</p>` : ''}
+            <div class="text-center my-3">
+              <span class="math-expr inline-block py-3 px-5 rounded-2xl bg-slate-50 border border-slate-200 text-xl sm:text-2xl font-extrabold text-slate-900">${q.expression}</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">
+              ${q.options.map((opt) => {
+                const isSelected = ex.selectedOptionKey === opt.key;
+                const isCorrectOpt = String(opt.value) === String(q.answer);
+                let cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100';
+                if (isSub) {
+                  if (isCorrectOpt) cls = 'bg-emerald-50 border-emerald-500 text-emerald-950';
+                  else if (isSelected) cls = 'bg-rose-50 border-rose-500 text-rose-950';
+                  else cls = 'bg-slate-50 border-slate-200 opacity-65';
+                }
+                return `
+                  <button type="button" ${isSub ? 'disabled' : ''} onclick="chooseExamOption('${opt.key}')" class="touch-btn px-4 py-3 rounded-2xl border-2 flex items-center justify-between ${cls}">
+                    <span class="font-extrabold text-xs">${opt.key}</span>
+                    <span class="math-expr text-base sm:text-lg font-extrabold">${opt.value}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${isSub ? `
+              <div class="mt-4 rounded-2xl border p-3.5 text-xs ${isRight ? 'bg-emerald-50 border-emerald-200 text-emerald-950' : 'bg-rose-50 border-rose-200 text-rose-950'}">
+                <div class="font-extrabold text-sm">${isRight ? 'درست بود!' : `غلط بود · جواب درست: ${q.answer}`}</div>
+                <div class="mt-1.5 font-semibold">${q.helperSummary}</div>
+              </div>
+            ` : ''}
+          </div>
+
+          ${isSub ? `
+            <button type="button" onclick="nextExamQuestion()" class="w-full touch-btn py-4 rounded-2xl bg-brand-600 text-white font-extrabold text-sm sm:text-base">
+              ${ex.currentIndex + 1 === ex.questions.length ? 'مشاهده کارنامه' : 'سوال بعدی ←'}
+            </button>
+          ` : ''}
+        </section>
+      `;
+    }
+
+    function chooseExamOption(key) {
+      const ex = appState.exam;
+      if (ex.finished || ex.submittedCurrent) return;
+      const q = ex.questions[ex.currentIndex];
+      const opt = q.options.find((o) => o.key === key);
+      if (!opt) return;
+      const isCorrect = String(opt.value) === String(q.answer);
+      ex.selectedOptionKey = key;
+      ex.submittedCurrent = true;
+      ex.answers[ex.currentIndex] = { question: q, selectedOptionKey: key, selectedValue: opt.value, isCorrect };
+      recordOutcome(q, opt.value, isCorrect);
+      renderView();
+    }
+
+    function nextExamQuestion() {
+      const ex = appState.exam;
+      if (ex.currentIndex + 1 < ex.questions.length) {
+        ex.currentIndex += 1;
+        ex.selectedOptionKey = null;
+        ex.submittedCurrent = false;
+        renderView();
+      } else {
+        finishExam(false);
+      }
+    }
+
+    function finishExam(timeExpired) {
+      stopExamTimer();
+      const ex = appState.exam;
+      if (ex.finished) return;
+      ex.finished = true;
+      const items = ex.questions.map((q, i) => ex.answers[i] || { question: q, selectedOptionKey: null, selectedValue: null, isCorrect: false });
+      const correctCount = items.filter((x) => x.isCorrect).length;
+      appState.lastExamResult = {
+        correctCount,
+        totalQuestions: items.length,
+        scoreOutOf20: Number(((correctCount / items.length) * 20).toFixed(1)),
+        elapsedSeconds: ex.elapsedSeconds,
+        timeExpired,
+        items
+      };
+      appState.reviewMode = false;
+      navigateTo('result');
+    }
+
+    function renderResult() {
+      const res = appState.lastExamResult;
+      if (!res) return '';
+      const list = appState.reviewMode ? res.items.filter((x) => !x.isCorrect) : res.items;
+      return `
+        <section class="space-y-4 animate-card">
+          <div class="bg-gradient-to-br from-brand-600 to-tealEdu-600 text-white rounded-3xl p-5 flex items-center justify-between">
+            <div>
+              <div class="text-xs bg-white/20 px-3 py-1 rounded-full inline-block font-bold">کارنامه آزمون</div>
+              <h2 class="text-2xl font-extrabold mt-2 tabular-nums-fa">${toFaDigits(res.correctCount)} از ${toFaDigits(res.totalQuestions)} درست</h2>
+              <p class="text-xs text-indigo-100 mt-1 tabular-nums-fa">زمان: ${formatDurationFa(res.elapsedSeconds)}</p>
+            </div>
+            <div class="bg-white text-slate-900 rounded-3xl px-4 py-3 text-center">
+              <div class="text-2xl font-extrabold text-brand-700 tabular-nums-fa">${toFaDigits(res.scoreOutOf20)}</div>
+              <div class="text-[11px] text-slate-500 font-bold">از ۲۰</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="appState.reviewMode = !appState.reviewMode; renderView();" class="touch-btn py-3 rounded-2xl border border-rose-200 bg-white text-coralErr-600 text-xs font-extrabold">
+              ${appState.reviewMode ? 'نمایش همه سوال‌ها' : 'فقط غلط‌ها'}
+            </button>
+            <button type="button" onclick="startExam()" class="touch-btn py-3 rounded-2xl bg-brand-600 text-white text-xs font-extrabold">
+              آزمون جدید
+            </button>
+          </div>
+
+          <div class="space-y-2.5">
+            ${list.map((it, idx) => `
+              <div class="bg-white border ${it.isCorrect ? 'border-emerald-200' : 'border-rose-200'} rounded-2xl p-4">
+                <div class="flex items-center justify-between text-xs font-bold mb-1">
+                  <span>سوال ${toFaDigits(idx + 1)} · ${LESSON_META[it.question.lessonId].badge}</span>
+                  <span class="${it.isCorrect ? 'text-emerald-700' : 'text-coralErr-600'}">${it.isCorrect ? 'درست' : 'غلط'}</span>
+                </div>
+                <div class="math-expr text-base font-extrabold text-slate-900">${it.question.expression}</div>
+                <div class="text-xs text-slate-600 mt-1">پاسخ شما: <span class="math-expr">${it.selectedValue ?? '—'}</span> · جواب درست: <span class="math-expr font-bold text-tealEdu-600">${it.question.answer}</span></div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderErrors() {
+      return `
+        <section class="space-y-3 animate-card">
+          <div class="bg-white border border-slate-200 rounded-3xl p-4 flex items-center justify-between">
+            <h2 class="text-base font-extrabold text-slate-900">دفترچه خطا (${toFaDigits(appState.errors.length)})</h2>
+            ${appState.errors.length > 0 ? `<button type="button" onclick="resetAllData()" class="touch-btn px-3 py-1.5 rounded-xl bg-rose-50 text-coralErr-600 text-xs font-bold">پاک‌سازی</button>` : ''}
+          </div>
+          ${appState.errors.length === 0 ? `
+            <div class="bg-white border border-slate-200 rounded-3xl p-8 text-center text-sm text-slate-500">خطایی ثبت نشده است.</div>
+          ` : appState.errors.map((err) => `
+            <div class="bg-white border border-slate-200 rounded-3xl p-4">
+              <div class="math-expr text-base font-extrabold text-slate-900">${err.expression}</div>
+              <div class="text-xs text-slate-600 mt-1">شما: <span class="math-expr text-coralErr-600">${err.userAnswer}</span> · درست: <span class="math-expr text-tealEdu-600">${err.correctAnswer}</span></div>
+              <p class="text-xs text-amber-900 bg-amber-50 rounded-xl p-2.5 mt-2">${err.reason}</p>
+            </div>
+          `).join('')}
+        </section>
+      `;
+    }
+
+    updateHeader();
+    renderView();
+  </script>
+</body>
+</html>
